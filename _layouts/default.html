@@ -6,6 +6,22 @@
 <meta name="description" content="{{ page.description | default: site.description | escape }}">
 <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<style>
+:root{
+  --bg:{{ site.data.appearance.background | default: '#FAFAF8' }};
+  --ink:{{ site.data.appearance.text_color | default: '#1C1C1A' }};
+  --accent:{{ site.data.appearance.accent | default: '#1B4F72' }};
+}
+body{
+  font-size:{{ site.data.appearance.font_size | default: 16 }}px;
+  line-height:{{ site.data.appearance.line_height | default: 1.75 }};
+  font-family:{% case site.data.appearance.body_font %}{% when 'serif' %}"Songti SC","STSong","SimSun",serif{% when 'kai' %}"Kaiti SC","STKaiti","KaiTi",serif{% when 'mono' %}ui-monospace,SFMono-Regular,Menlo,Consolas,monospace{% else %}-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif{% endcase %};
+}
+.wrap{max-width:{{ site.data.appearance.content_width | default: 760 }}px}
+.site-name,h1.page-title,.prose h1,.prose h2,.prose h3{
+  font-family:{% case site.data.appearance.heading_font %}{% when 'system' %}-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif{% when 'kai' %}"Kaiti SC","STKaiti","KaiTi",serif{% else %}"Songti SC","STSong","SimSun",serif{% endcase %};
+}
+</style>
 </head>
 <body>
 <div class="wrap">

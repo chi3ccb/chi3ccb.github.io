@@ -68,3 +68,51 @@ content:
         label: 置顶
         type: boolean
         default: false
+  - name: appearance
+    label: 外观设置
+    type: file
+    path: _data/appearance.yml
+    fields:
+      - name: font_size
+        label: 正文字号（px）
+        type: number
+        default: 16
+      - name: line_height
+        label: 行高（倍数）
+        type: number
+        default: 1.75
+      - name: content_width
+        label: 内容宽度（px）
+        type: number
+        default: 760
+      - name: body_font
+        label: 正文字体
+        type: select
+        default: system
+        options:
+          values:
+            - { value: system, label: 系统黑体 }
+            - { value: serif, label: 宋体 }
+            - { value: kai, label: 楷体 }
+            - { value: mono, label: 等宽 }
+      - name: heading_font
+        label: 标题字体
+        type: select
+        default: serif
+        options:
+          values:
+            - { value: serif, label: 宋体 }
+            - { value: system, label: 系统黑体 }
+            - { value: kai, label: 楷体 }
+      - name: accent
+        label: 强调色（链接等，十六进制）
+        type: string
+        default: "#1B4F72"
+      - name: background
+        label: 背景色（十六进制）
+        type: string
+        default: "#FAFAF8"
+      - name: text_color
+        label: 文字颜色（十六进制）
+        type: string
+        default: "#1C1C1A"

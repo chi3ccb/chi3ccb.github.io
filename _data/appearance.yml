@@ -1,0 +1,8 @@
+font_size: 16
+line_height: 1.75
+content_width: 760
+body_font: system
+heading_font: serif
+accent: "#1B4F72"
+background: "#FAFAF8"
+text_color: "#1C1C1A"
