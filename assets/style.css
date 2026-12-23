@@ -55,7 +55,11 @@ h1.page-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:28px;
 .ann:first-of-type{padding-top:6px}
 .ann time{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.03em}
 .ann h2{margin:4px 0 6px;font-size:17px;line-height:1.5}
-.ann p{margin:0;color:#3A3A36;font-size:15px;white-space:pre-wrap}
+.ann-body{color:#3A3A36;font-size:15px}
+.ann-body p{margin:0 0 10px}
+.ann-body p:last-child{margin-bottom:0}
+.ann-body code{background:var(--accent-soft);border-radius:4px;padding:1px 6px;font-size:13.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.ann-body img{display:block;max-width:100%;margin:10px 0;border-radius:6px;border:1px solid var(--line)}
 .ann img{display:block;max-width:100%;margin-top:14px;border-radius:6px;border:1px solid var(--line)}
 
 /* 正文排版（主页 Markdown / 博客文章共用） */
@@ -95,7 +99,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);
   :root{--bg:#141412;--surface:#1D1D1A;--ink:#ECECE6;--muted:#9A9A92;
     --line:#2E2E2A;--accent:#7FB3D9;--accent-soft:#1E2E3A}
   .top{border-bottom-color:var(--ink)}
-  .ann p{color:#CFCFC6}
+  .ann-body{color:#CFCFC6}
   .prose pre{background:#0C0C0A;border:1px solid var(--line)}
 }
 

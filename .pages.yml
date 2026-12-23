@@ -60,7 +60,7 @@ content:
         required: true
       - name: body
         label: 正文
-        type: text
+        type: rich-text
       - name: image
         label: 图片
         type: image

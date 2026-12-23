@@ -14,6 +14,23 @@ title: BOT公告栏
   const list = document.getElementById('announcement-list');
   const esc = v => String(v ?? '').replace(/[&<>"']/g,
     c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // 公告正文 Markdown 子集渲染：先转义再套格式，链接只放行 http/https/mailto/站内路径
+  const md = src => {
+    let s = esc(src ?? '');
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) =>
+      /^(https?:\/\/|\/)/.test(url) ? `<img src="${url}" alt="${alt}" loading="lazy">` : m);
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, text, url) =>
+      /^(https?:\/\/|mailto:|\/|#)/.test(url)
+        ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>` : m);
+    s = s.replace(/(^|[^"'>=])(https?:\/\/[^\s<]+)/g,
+      '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+    s = s.replace(/(^|[^*])\*([^\n*]+)\*/g, '$1<em>$2</em>');
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    return s.split(/\n{2,}/).map(para =>
+      '<p>' + para.replace(/\n/g, '<br>') + '</p>').join('');
+  };
   const fmt = v => {
     const d = new Date(v + 'T00:00:00');
     return Number.isNaN(d.getTime()) ? esc(v)
@@ -26,7 +43,7 @@ title: BOT公告栏
         .filter(x => x && x.date)
         .sort((a, b) => ((b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)) || String(b.date).localeCompare(String(a.date)));
       list.innerHTML = items.length
-        ? items.map(x => `<article class="ann"><time>${fmt(x.date)}</time>${x.pinned ? '<span class="pin-label">置顶</span>' : ''}<h2>${esc(x.title || '公告')}</h2><p>${esc(x.body || '')}</p>${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : ''}</article>`).join('')
+        ? items.map(x => `<article class="ann"><time>${fmt(x.date)}</time>${x.pinned ? '<span class="pin-label">置顶</span>' : ''}<h2>${esc(x.title || '公告')}</h2><div class="ann-body">${md(x.body || '')}</div>${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : ''}</article>`).join('')
         : '<p class="empty">暂无公告</p>';
     })
     .catch(() => { list.innerHTML = '<p class="empty">公告加载失败，刷新试试</p>'; });
