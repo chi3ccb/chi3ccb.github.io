@@ -98,3 +98,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);
   .ann p{color:#CFCFC6}
   .prose pre{background:#0C0C0A;border:1px solid var(--line)}
 }
+
+.pin-label{display:inline-block;margin-left:10px;padding:0 8px;border:1px solid var(--accent);
+  border-radius:4px;color:var(--accent);font-size:12px;font-weight:600;vertical-align:2px}
+.post-list .pin-label{margin:0 10px 0 0}

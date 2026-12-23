@@ -7,8 +7,13 @@ title: 博客
 {% if site.posts.size == 0 %}
 <p class="empty">暂无文章</p>
 {% endif %}
+{% assign pinned_posts = site.posts | where: "pinned", true %}
+{% assign normal_posts = site.posts | where_exp: "post", "post.pinned != true" %}
 <ul class="post-list">
-{% for post in site.posts %}
+{% for post in pinned_posts %}
+  <li><a href="{{ post.url | relative_url }}"><span class="pin-label">置顶</span>{{ post.title | escape }}</a></li>
+{% endfor %}
+{% for post in normal_posts %}
   <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
 {% endfor %}
 </ul>

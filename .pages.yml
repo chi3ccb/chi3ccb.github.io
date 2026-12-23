@@ -35,6 +35,10 @@ content:
         label: 发布
         type: boolean
         default: true
+      - name: pinned
+        label: 置顶
+        type: boolean
+        default: false
       - name: body
         label: 正文
         type: rich-text
@@ -60,3 +64,7 @@ content:
       - name: image
         label: 图片
         type: image
+      - name: pinned
+        label: 置顶
+        type: boolean
+        default: false

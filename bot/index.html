@@ -24,9 +24,9 @@ title: BOT公告栏
     .then(data => {
       const items = (Array.isArray(data) ? data : [])
         .filter(x => x && x.date)
-        .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        .sort((a, b) => ((b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)) || String(b.date).localeCompare(String(a.date)));
       list.innerHTML = items.length
-        ? items.map(x => `<article class="ann"><time>${fmt(x.date)}</time><h2>${esc(x.title || '公告')}</h2><p>${esc(x.body || '')}</p>${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : ''}</article>`).join('')
+        ? items.map(x => `<article class="ann"><time>${fmt(x.date)}</time>${x.pinned ? '<span class="pin-label">置顶</span>' : ''}<h2>${esc(x.title || '公告')}</h2><p>${esc(x.body || '')}</p>${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : ''}</article>`).join('')
         : '<p class="empty">暂无公告</p>';
     })
     .catch(() => { list.innerHTML = '<p class="empty">公告加载失败，刷新试试</p>'; });
