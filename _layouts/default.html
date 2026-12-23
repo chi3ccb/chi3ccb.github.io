@@ -7,10 +7,12 @@
 <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 <style>
+@media (prefers-color-scheme: light){
 :root{
   --bg:{{ site.data.appearance.background | default: '#FAFAF8' }};
   --ink:{{ site.data.appearance.text_color | default: '#1C1C1A' }};
   --accent:{{ site.data.appearance.accent | default: '#1B4F72' }};
+}
 }
 body{
   font-size:{{ site.data.appearance.font_size | default: 16 }}px;
