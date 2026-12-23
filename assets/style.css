@@ -106,3 +106,11 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);
 .pin-label{display:inline-block;margin-left:10px;padding:0 8px;border:1px solid var(--accent);
   border-radius:4px;color:var(--accent);font-size:12px;font-weight:600;vertical-align:2px}
 .post-list .pin-label{margin:0 10px 0 0}
+
+/* 列表：序号悬挂缩进，换行与正文对齐（与编辑器预览一致） */
+.ann-body ol,.ann-body ul,.prose ol,.prose ul{margin:10px 0;padding-left:1.7em}
+.ann-body li,.prose li{margin:7px 0;padding-left:.15em}
+.ann-body li::marker,.prose li::marker{color:var(--muted)}
+.ann-body h3,.ann-body h4,.ann-body h5,.ann-body h6{margin:18px 0 8px;line-height:1.45}
+.ann-body blockquote{margin:14px 0;padding:2px 0 2px 16px;border-left:3px solid var(--accent);color:var(--muted)}
+.ann-body hr{border:none;border-top:1px solid var(--line);margin:20px 0}

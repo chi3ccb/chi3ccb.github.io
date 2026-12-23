@@ -15,8 +15,7 @@ title: BOT公告栏
   const esc = v => String(v ?? '').replace(/[&<>"']/g,
     c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // 公告正文 Markdown 子集渲染：先转义再套格式，链接只放行 http/https/mailto/站内路径
-  const md = src => {
-    let s = esc(src ?? '');
+  const inline = s => {
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) =>
       /^(https?:\/\/|\/)/.test(url) ? `<img src="${url}" alt="${alt}" loading="lazy">` : m);
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, text, url) =>
@@ -28,8 +27,57 @@ title: BOT公告栏
     s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
     s = s.replace(/(^|[^*])\*([^\n*]+)\*/g, '$1<em>$2</em>');
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-    return s.split(/\n{2,}/).map(para =>
-      '<p>' + para.replace(/\n/g, '<br>') + '</p>').join('');
+    return s;
+  };
+  const md = src => {
+    const lines = esc(src ?? '').split('\n');
+    const out = [];
+    let i = 0;
+    const isOl = l => /^\s*\d+[.)]\s+/.test(l);
+    const isUl = l => /^\s*[-*+]\s+/.test(l);
+    while (i < lines.length) {
+      const line = lines[i];
+      if (!line.trim()) { i++; continue; }
+      const h = line.match(/^(#{1,4})\s+(.*)$/);
+      if (h) { out.push(`<h${h[1].length + 2}>${inline(h[2])}</h${h[1].length + 2}>`); i++; continue; }
+      if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) { out.push('<hr>'); i++; continue; }
+      if (isOl(line) || isUl(line)) {
+        const ordered = isOl(line);
+        const items = [];
+        let start = 1;
+        while (i < lines.length) {
+          const l = lines[i];
+          if ((ordered && isOl(l)) || (!ordered && isUl(l))) {
+            const m = l.match(/^\s*(\d+)[.)]\s+(.*)$/) || l.match(/^\s*[-*+]\s+(.*)$/);
+            if (ordered && items.length === 0) start = parseInt(m[1], 10) || 1;
+            items.push(ordered ? m[2] : m[1]);
+            i++;
+          } else if (!l.trim() && i + 1 < lines.length &&
+                     ((ordered && isOl(lines[i + 1])) || (!ordered && isUl(lines[i + 1])))) {
+            i++; // loose list: blank line between items
+          } else break;
+        }
+        const tag = ordered ? 'ol' : 'ul';
+        out.push(`<${tag}${ordered && start !== 1 ? ` start="${start}"` : ''}>` +
+          items.map(x => `<li>${inline(x)}</li>`).join('') + `</${tag}>`);
+        continue;
+      }
+      if (/^&gt;\s?/.test(line)) {
+        const buf = [];
+        while (i < lines.length && /^&gt;\s?/.test(lines[i])) {
+          buf.push(lines[i].replace(/^&gt;\s?/, '')); i++;
+        }
+        out.push('<blockquote>' + buf.map(inline).join('<br>') + '</blockquote>');
+        continue;
+      }
+      const buf = [line]; i++;
+      while (i < lines.length && lines[i].trim() && !isOl(lines[i]) && !isUl(lines[i]) &&
+             !/^(#{1,4})\s+/.test(lines[i]) && !/^&gt;\s?/.test(lines[i])) {
+        buf.push(lines[i]); i++;
+      }
+      out.push('<p>' + buf.map(inline).join('<br>') + '</p>');
+    }
+    return out.join('');
   };
   const fmt = v => {
     const d = new Date(v + 'T00:00:00');
