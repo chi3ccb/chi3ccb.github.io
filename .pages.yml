@@ -1,0 +1,40 @@
+media:
+  input: assets/img
+  output: /assets/img
+content:
+  - name: homepage
+    label: 主页
+    type: file
+    path: index.md
+    fields:
+      - name: layout
+        type: string
+        default: home
+        hidden: true
+      - name: body
+        label: 主页内容
+        type: rich-text
+  - name: posts
+    label: 博客文章
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: published
+        label: 发布
+        type: boolean
+        default: true
+      - name: body
+        label: 正文
+        type: rich-text
