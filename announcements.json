@@ -2,7 +2,7 @@
   {
     "date": "2026-12-24",
     "title": "置顶公告",
-    "body": "关于此Bot\n\n1. 主账号2921750898，副账号2495375451，交流群[528895302](https://qm.qq.com/q/EbhhZKFuQS)。\n2. 非盈利项目，跑在[AstrBot](https://github.com/AstrBotDevs/AstrBot)框架上，由[LLBot](https://github.com/LuckyLilliaDev/LuckyLilliaBot)作为协议端（之前是[NapCat](https://github.com/NapNeko/NapCatQQ)）。\n3. 主要功能是以[洛天依](https://zh.moegirl.org.cn/洛天依)人设进行对话，但包含各种增强功能。\n4. 请勿违规使用，否则你会被自动审查禁用一切功能。\n5. *~~维护基本由AI完成，不许嘲笑我Coding能力为0这件事，我以后会学的💢。~~*\n\n常用指令：\n\n1. **!status** 用于检查状态，会返回一张图片。*~~事实上这张图片里的信息有个[滚](https://zh.moegirl.org.cn/侯国玉/吉吉国文化)木作用，有用的只是这条消息。~~*\n2. **!feedback** 用于反馈Bug，提建议*~~，骚扰管理员~~*等。",
+    "body": "关于此Bot\n\n1. 主账号2921750898，副账号2495375451，交流群[528895302](https://qm.qq.com/q/EbhhZKFuQS)。\n2. 非盈利项目，跑在[AstrBot](https://github.com/AstrBotDevs/AstrBot)框架上，由[LLBot](https://github.com/LuckyLilliaDev/LuckyLilliaBot)作为协议端（之前是[NapCat](https://github.com/NapNeko/NapCatQQ)）。\n3. 主要功能是以[洛天依](https://zh.moegirl.org.cn/洛天依)人设进行对话，但包含各种增强功能。\n4. 请勿违规使用，否则你会被自动审查禁用一切功能。\n5. *~~维护基本由AI完成，不许嘲笑我Coding能力为0这件事，我以后会学的💢。~~*\n\n常用指令：\n\n1. `!status` 用于检查状态，会返回一张图片。*~~事实上这张图片里的信息有个[滚](https://zh.moegirl.org.cn/侯国玉/吉吉国文化)木作用，有用的只是这条消息。~~*\n2. `!feedback` 用于反馈Bug，提建议*~~，骚扰管理员~~*等。",
     "pinned": true
   },
   {
