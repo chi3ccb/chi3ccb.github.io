@@ -1,0 +1,91 @@
+---
+layout: default
+title: 天依 Bot
+description: 天依 Bot 的功能、使用说明与全部公告。粉丝自制，与洛天依官方及 Vsinger 无关。
+---
+<div class="layout">
+  <main>
+    <section class="window" id="news">
+      <div class="win-title">全部公告<span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span></div>
+      <div class="win-body" id="announcement-list" aria-live="polite">
+        <p class="empty">正在读取公告…</p>
+      </div>
+    </section>
+
+    <section class="window" id="features">
+      <div class="win-title">她能做什么<span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span></div>
+      <div class="win-body">
+        <div class="feat"><div class="ico">♪</div><div><b>日常聊天</b>
+          <span>群里 @她、私聊直接发，她都会认真回。不是客服式一问一答，更像记得你、接得住话的朋友。</span></div></div>
+        <div class="feat"><div class="ico">✎</div><div><b>长期记忆</b>
+          <span>聊过的事、你的偏好、约好的事情都会记下来，下次接着聊。记错了直接纠正她，她会改。</span></div></div>
+        <div class="feat"><div class="ico">♫</div><div><b>唱歌与语音</b>
+          <span>可以点歌、查歌词，也能让她用语音回你。想听哪首，直接告诉她歌名。</span></div></div>
+        <div class="feat"><div class="ico">▣</div><div><b>看图与画图</b>
+          <span>发图片给她，她能看懂内容接着聊；也可以让她按你的描述生成图片。</span></div></div>
+      </div>
+    </section>
+
+    <section class="window" id="guide">
+      <div class="win-title">使用说明<span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span></div>
+      <div class="win-body">
+        <p><b>怎么叫她：</b>群聊里 @她 或用唤醒词，私聊直接发消息。不用加命令前缀，正常说话即可。</p>
+        <p><b>回复有点慢：</b>她想事情需要时间，一次回复几十秒是正常的。发完等一等，不要连发催促。</p>
+        <p><b>查状态：</b>怀疑她掉线时，在群里发 <code>!status</code> 看状态；先翻公告有没有维护通知。</p>
+        <p><b>提建议与举报：</b>私聊她发 <code>!feedback 你的内容</code>，建议、故障、违规使用举报都走这里，附上证据更好处理。</p>
+        <p><b>不要发这些：</b>密码、住址、身份证号等敏感信息不要发给 Bot；也不要让她发广告、刷屏或违规内容。</p>
+        <p><b>她可能答错：</b>重要信息请自行核验。发现她说错了，直接指出，她会更新记忆而不是嘴硬。</p>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side">
+    <section class="window">
+      <div class="win-title">关于她<span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span></div>
+      <div class="win-body">
+        <p>一个陪你聊天的 QQ 机器人，以虚拟歌手洛天依的形象与气质为灵感。</p>
+        <p class="muted">华风夏韵，洛水天依。她记得聊过的事，会唱歌，也愿意听你把今天过得怎么样慢慢说完。</p>
+        <div class="kv"><span>状态</span><b>运行中</b></div>
+        <div class="kv"><span>维护</span><b>个人开发者</b></div>
+        <div class="kv"><span>公告</span><b>与 Bot 同步</b></div>
+      </div>
+    </section>
+
+    <section class="window" id="faq">
+      <div class="win-title">常见问题<span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span></div>
+      <div class="win-body">
+        <details><summary>她一直不回，是坏了吗？</summary>
+          <p>先看公告有没有维护通知，再在群里发 <code>!status</code>。账号或网络出问题时一般几小时内恢复。</p></details>
+        <details><summary>为什么回复要等很久？</summary>
+          <p>她要查记忆、想措辞，人多时还要排队。几十秒正常，超过几分钟再查状态。</p></details>
+        <details><summary>她记错了我的事怎么办？</summary>
+          <p>直接告诉她哪里错了、正确的是什么，她会把记忆改过来。</p></details>
+        <details><summary>这是官方的机器人吗？</summary>
+          <p>不是。粉丝自制项目，与洛天依官方及 Vsinger 无关。</p></details>
+      </div>
+    </section>
+  </aside>
+</div>
+<script>
+(() => {
+  const list = document.getElementById('announcement-list');
+  const esc = v => String(v ?? '').replace(/[&<>"']/g,
+    c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = v => {
+    const d = new Date(v + 'T00:00:00');
+    return Number.isNaN(d.getTime()) ? esc(v)
+      : new Intl.DateTimeFormat('zh-CN', {year:'numeric', month:'long', day:'numeric'}).format(d);
+  };
+  fetch('../announcements.json?ts=' + Date.now(), {cache:'no-store'})
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      const items = (Array.isArray(data) ? data : [])
+        .filter(x => x && x.date)
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      list.innerHTML = items.length
+        ? items.map(x => `<article class="ann"><time>${fmt(x.date)}</time><h3>${esc(x.title || '公告')}</h3><p>${esc(x.body || '')}</p></article>`).join('')
+        : '<p class="empty">暂时没有公告，一切正常。</p>';
+    })
+    .catch(() => { list.innerHTML = '<p class="empty">公告暂时没有加载出来，刷新一下试试。</p>'; });
+})();
+</script>
