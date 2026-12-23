@@ -38,3 +38,22 @@ content:
       - name: body
         label: 正文
         type: rich-text
+  - name: announcements
+    label: BOT公告
+    type: file
+    path: announcements.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        hidden: true
+      - name: date
+        label: 日期
+        type: string
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: body
+        label: 正文
+        type: text

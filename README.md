@@ -1,7 +1,7 @@
 # CHI_3 的小窝 · 编辑指南
 
 网站：https://chi3ccb.github.io
-在线编辑器（推荐，类 VS Code 界面）：https://github.dev/chi3ccb/chi3ccb.github.io
+可视化后台（发博客、改主页、改公告）：https://app.pagescms.org
 
 ## 改哪里
 
@@ -12,7 +12,7 @@
 | 站名、站点描述 | `_config.yml` 的 `title` / `description` |
 | 颜色、字号、圆角 | `assets/style.css` 顶部 `:root` 变量 |
 | 导航栏、页脚 | `_layouts/default.html` |
-| BOT 公告 | 不用改，Mac 每 10 分钟自动同步到 `announcements.json`，手动改会被覆盖 |
+| BOT 公告 | 在 Pages CMS 的「BOT公告」里改；Mac 每 10 分钟只把 AstrBot 的新公告追加进来，不覆盖网站上的修改，也不同步回 AstrBot |
 
 ## 新博客格式
 
