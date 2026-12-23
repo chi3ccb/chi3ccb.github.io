@@ -57,3 +57,6 @@ content:
       - name: body
         label: 正文
         type: text
+      - name: image
+        label: 图片
+        type: image

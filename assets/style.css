@@ -30,7 +30,14 @@ h1.page-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:28px;
   margin:0 0 8px;letter-spacing:.02em}
 .page-sub{color:var(--muted);margin:0 0 32px;font-size:14.5px}
 
-/* 文章列表 */
+/* 文章列表：只显示标题 */
+.post-list{list-style:none;margin:8px 0 0;padding:0}
+.post-list li{border-bottom:1px solid var(--line)}
+.post-list a{display:block;padding:16px 2px;font-size:17px;font-weight:600;color:var(--ink)}
+.post-list a:hover{color:var(--accent);text-decoration:none}
+.post-list li:first-child a{padding-top:6px}
+
+/* 文章列表（旧） */
 .post-item{padding:22px 0;border-bottom:1px solid var(--line)}
 .post-item:first-of-type{padding-top:6px}
 .post-item time{font-size:13px;color:var(--muted);letter-spacing:.03em}
@@ -49,6 +56,7 @@ h1.page-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:28px;
 .ann time{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.03em}
 .ann h2{margin:4px 0 6px;font-size:17px;line-height:1.5}
 .ann p{margin:0;color:#3A3A36;font-size:15px;white-space:pre-wrap}
+.ann img{display:block;max-width:100%;margin-top:14px;border-radius:6px;border:1px solid var(--line)}
 
 /* 正文排版（主页 Markdown / 博客文章共用） */
 .prose{font-size:16px}

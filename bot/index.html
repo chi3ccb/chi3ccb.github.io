@@ -26,7 +26,7 @@ title: BOT公告栏
         .filter(x => x && x.date)
         .sort((a, b) => String(b.date).localeCompare(String(a.date)));
       list.innerHTML = items.length
-        ? items.map(x => `<article class="ann"><time>${fmt(x.date)}</time><h2>${esc(x.title || '公告')}</h2><p>${esc(x.body || '')}</p></article>`).join('')
+        ? items.map(x => `<article class="ann"><time>${fmt(x.date)}</time><h2>${esc(x.title || '公告')}</h2><p>${esc(x.body || '')}</p>${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : ''}</article>`).join('')
         : '<p class="empty">暂无公告</p>';
     })
     .catch(() => { list.innerHTML = '<p class="empty">公告加载失败，刷新试试</p>'; });
