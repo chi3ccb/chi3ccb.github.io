@@ -1,0 +1,17 @@
+title: 天依 Bot 的小窝
+description: 天依 Bot 的介绍、公告与博客。粉丝自制，与洛天依官方及 Vsinger 无关。
+url: "https://chi3ccb.github.io"
+timezone: Asia/Shanghai
+lang: zh-CN
+markdown: kramdown
+permalink: /posts/:year/:month/:day/:title/
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+plugins:
+  - jekyll-feed
