@@ -2,42 +2,233 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#081b2b">
-<meta name="description" content="天依 Bot：运行在 AstrBot 上的 QQ 聊天机器人，公告与使用说明。">
-<title>天依 Bot · 公告与使用指南</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7FBFE">
+<meta name="description" content="天依 Bot：一个陪你聊天的 QQ 机器人。介绍、功能、使用说明与最新公告。">
+<title>天依 Bot · 华风夏韵，洛水天依</title>
 <style>
-:root{--bg:#071725;--panel:#0d2233;--panel2:#102b3e;--line:#1c4055;--text:#edf8fb;--muted:#99b4bf;--cyan:#64e1dd;--blue:#8ab7ff;--pink:#ff9ac6;--max:1120px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.shell{width:min(var(--max),calc(100% - 40px));margin:auto}.top{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:800;letter-spacing:.02em}.logo{display:grid;place-items:center;width:40px;height:40px;border:1px solid #5dc8d2;border-radius:14px;color:var(--cyan);background:linear-gradient(145deg,#173f55,#0d2638);box-shadow:0 0 26px #42cdd522}.nav{display:flex;gap:25px;color:var(--muted);font-size:14px}.nav a:hover{color:var(--cyan)}.hero{position:relative;overflow:hidden;padding:clamp(55px,9vw,105px) clamp(26px,8vw,90px);margin:23px 0 20px;border:1px solid var(--line);border-radius:30px;background:radial-gradient(circle at 83% 18%,#235a6888 0,transparent 28%),linear-gradient(135deg,#0c293c,#091b2d 70%);box-shadow:0 26px 90px #0004}.hero:before{content:"";position:absolute;right:-90px;bottom:-150px;width:410px;height:410px;border:1px solid #68d8e533;border-radius:50%;box-shadow:0 0 0 38px #68d8e50e,0 0 0 78px #68d8e506}.eyebrow{position:relative;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.18em}.hero h1{position:relative;max-width:700px;margin:17px 0 18px;font-size:clamp(40px,7vw,76px);line-height:1.05;letter-spacing:-.065em}.hero h1 em{font-style:normal;color:var(--cyan)}.lead{position:relative;max-width:575px;color:var(--muted);font-size:clamp(15px,2vw,18px);line-height:1.8}.actions{position:relative;display:flex;flex-wrap:wrap;gap:11px;margin-top:29px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:0 18px;border:1px solid transparent;border-radius:13px;background:var(--cyan);color:#06242a;font-size:14px;font-weight:800;transition:.2s}.button:hover{transform:translateY(-2px);background:#9ff2ed}.button.ghost{border-color:var(--line);background:#ffffff0a;color:var(--text)}.button.ghost:hover{background:#ffffff15}.meta{position:relative;display:flex;gap:16px;flex-wrap:wrap;margin-top:26px;color:#a8c4cd;font-size:12px}.meta span{display:inline-flex;gap:7px;align-items:center}.pulse{width:7px;height:7px;border-radius:50%;background:#62e2a1;box-shadow:0 0 0 5px #62e2a11c}.section-title{display:flex;align-items:end;justify-content:space-between;margin:54px 0 20px}.section-title h2{margin:0;font-size:24px;letter-spacing:-.04em}.section-title p{margin:0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:27px;border:1px solid var(--line);border-radius:21px;background:var(--panel)}.card h3{margin:0 0 7px;font-size:17px}.card>p{margin:0;color:var(--muted);font-size:14px;line-height:1.75}.features{display:grid;gap:0;margin-top:20px}.feature{display:grid;grid-template-columns:35px 1fr;gap:12px;padding:15px 0;border-top:1px solid var(--line)}.feature:first-child{border-top:0}.ico{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:#174052;color:var(--cyan);font-size:15px}.feature b{display:block;font-size:14px}.feature span{display:block;margin-top:2px;color:var(--muted);font-size:13px;line-height:1.6}.steps{margin-top:19px;display:grid;gap:12px}.step{display:flex;gap:11px;align-items:flex-start;color:var(--muted);font-size:13px;line-height:1.65}.step strong{flex:0 0 23px;display:grid;place-items:center;width:23px;height:23px;border-radius:8px;background:#173d51;color:var(--cyan);font-size:12px}.announce{margin-top:30px}.announce-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.announce-head h3{margin:0;font-size:17px}.updated{color:var(--muted);font-size:12px}.notice{padding:18px 0;border-top:1px solid var(--line)}.notice:first-child{border-top:0}.notice time{color:var(--cyan);font-size:12px;font-weight:700}.notice h4{margin:5px 0 4px;font-size:15px}.notice p{white-space:pre-line;margin:0;color:var(--muted);font-size:14px;line-height:1.75}.empty{padding:15px 0;color:var(--muted);font-size:14px}.refresh{border:0;padding:0;background:none;color:var(--cyan);font:inherit;font-size:12px;cursor:pointer}.refresh:hover{text-decoration:underline}footer{margin-top:63px;padding:24px 0 35px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.8}footer p{margin:2px 0}.fine{color:#67838e}@media(max-width:760px){.shell{width:min(100% - 28px,560px)}.top{height:66px}.nav{gap:14px;font-size:12px}.brand{font-size:14px}.logo{width:35px;height:35px;border-radius:12px}.hero{padding:47px 24px;border-radius:23px}.hero:before{right:-230px}.grid{grid-template-columns:1fr}.section-title{display:block;margin-top:42px}.section-title p{margin-top:5px}.card{padding:22px}.meta{gap:11px}}@media(max-width:380px){.nav{gap:9px}.nav a:last-child{display:none}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:root{
+  --paper:#F7FBFE; --ink:#16303F; --muted:#55707F; --mist:#DCEEF8;
+  --accent:#66CCFF; --deep:#1E7FB8; --card:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#0D1B26; --ink:#E6F2F9; --muted:#93AEC0; --mist:#1E3A4D; --deep:#7FCBF2; --card:#10242F; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--deep);text-decoration:none;border-bottom:1px solid var(--accent)}
+a:hover{border-bottom-width:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px 72px}
+
+/* 顶栏 */
+.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.brand{font-weight:700;letter-spacing:.06em;color:var(--ink);border:none}
+.brand i{font-style:normal;color:var(--deep)}
+nav{display:flex;gap:24px;font-size:14px}
+nav a{color:var(--muted);border:none}
+nav a:hover{color:var(--deep)}
+
+/* Hero */
+.hero{position:relative;padding:72px 0 64px;overflow:hidden}
+.staff{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero .kicker{position:relative;font-size:12px;letter-spacing:.32em;color:var(--muted);margin:0 0 24px}
+.hero h1{position:relative;margin:0;font-family:"Songti SC","STSong","SimSun",serif;
+  font-weight:600;font-size:clamp(38px,7vw,60px);line-height:1.25;letter-spacing:.02em}
+.hero h1 .hl{box-shadow:inset 0 -0.32em 0 var(--accent)}
+.hero .lead{position:relative;max-width:62ch;margin:24px 0 0;color:var(--muted);font-size:17px}
+.hero .meta{position:relative;display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:32px;font-size:13px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);
+  border-radius:999px;padding:2px 14px;color:var(--deep);background:var(--card)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .kicker,.hero h1,.hero .lead,.hero .meta{animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.16s}.hero .meta{animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* 区块 */
+section{margin-top:64px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  border-bottom:1px solid var(--mist);padding-bottom:16px;margin-bottom:8px}
+.sec-head h2{margin:0;font-family:"Songti SC","STSong","SimSun",serif;font-size:24px;font-weight:600;letter-spacing:.04em}
+.sec-head p{margin:0;color:var(--muted);font-size:13px;text-align:right}
+
+/* 公告时间轴 */
+.timeline{margin:0;padding:0;list-style:none}
+.timeline li{position:relative;padding:24px 0 24px 168px;border-bottom:1px solid var(--mist)}
+.timeline li:last-child{border-bottom:none}
+.timeline time{position:absolute;left:0;top:28px;color:var(--muted);font-size:13px;letter-spacing:.04em}
+.timeline time::after{content:"";position:absolute;right:-28px;top:7px;width:8px;height:8px;
+  border-radius:50%;background:var(--accent)}
+.timeline h3{margin:0 0 4px;font-size:17px;line-height:1.5}
+.timeline p{margin:0;color:var(--muted);white-space:pre-wrap;max-width:62ch}
+.empty{color:var(--muted);padding:24px 0}
+
+/* 功能编号列表 */
+.features{margin:0;padding:0;list-style:none}
+.features li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--mist)}
+.features li:last-child{border-bottom:none}
+.features .no{font-family:"Songti SC","STSong",serif;font-size:20px;color:var(--deep);padding-top:2px}
+.features h3{margin:0 0 4px;font-size:17px}
+.features p{margin:0;color:var(--muted);max-width:62ch}
+
+/* 使用说明两列 */
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:8px 48px}
+.guide div{padding:16px 0;border-bottom:1px solid var(--mist)}
+.guide h3{margin:0 0 4px;font-size:15px}
+.guide p{margin:0;color:var(--muted);font-size:15px}
+code{background:var(--mist);border-radius:6px;padding:1px 7px;font-size:14px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+
+/* FAQ */
+details{border-bottom:1px solid var(--mist);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--deep);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+
+footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--mist);
+  color:var(--muted);font-size:13px;line-height:1.8}
+footer p{margin:0}
+
+@media (max-width:640px){
+  .wrap{padding:0 20px 56px}
+  nav{gap:16px}
+  .hero{padding:48px 0 40px}
+  section{margin-top:48px}
+  .sec-head{flex-direction:column;gap:4px}
+  .sec-head p{text-align:left}
+  .timeline li{padding:20px 0 20px 24px}
+  .timeline time{position:static;display:block;margin-bottom:4px}
+  .timeline time::after{left:0;right:auto;top:30px}
+  .features li{grid-template-columns:44px 1fr}
+  .guide{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<div class="shell">
-<header class="top"><a class="brand" href="#top" aria-label="天依 Bot 首页"><span class="logo">天</span><span>天依 Bot</span></a><nav class="nav" aria-label="页面导航"><a href="#guide">使用指南</a><a href="#news">公告</a><a href="#about">关于</a></nav></header>
-<main id="top">
-<section class="hero"><div class="eyebrow">QQ BOT · POWERED BY ASTRBOT</div><h1>陪你聊一会儿，<br><em>也陪你听见一点星光。</em></h1><p class="lead">天依 Bot 是一个运行在 AstrBot 上的 QQ 聊天机器人。它以洛天依的形象与气质为灵感，由粉丝独立制作，面向每一个愿意来打招呼的人。</p><div class="actions"><a class="button" href="#guide">开始了解 <span aria-hidden="true">↗</span></a><a class="button ghost" href="#news">查看公告</a></div><div class="meta"><span><i class="pulse"></i>AstrBot 在线运行</span><span>个人开发者维护</span><span>公告自动同步</span></div></section>
-<section id="guide"><div class="section-title"><h2>使用指南</h2><p>在 QQ 中和 Bot 自然地说话就好</p></div><div class="grid"><article class="card"><h3>怎么和她聊天</h3><p>Bot 通过 AstrBot 接入 QQ，具体触发方式以所在群的管理员设置为准。</p><div class="features"><div class="feature"><div class="ico">✦</div><div><b>在群聊里呼叫</b><span>按照群公告中的唤醒方式发送消息，再接着说你想聊的内容。</span></div></div><div class="feature"><div class="ico">♡</div><div><b>私聊直接交流</b><span>如果已经添加 Bot，私聊中可以直接发送消息；响应速度会受模型和网络影响。</span></div></div><div class="feature"><div class="ico">♪</div><div><b>功能持续增加</b><span>聊天、知识库、点歌等能力由 AstrBot 插件提供，实际开放功能以 Bot 当前配置为准。</span></div></div></div></article><article class="card"><h3>相处小约定</h3><p>让每个人都能在群里舒服地聊天，也让这位小小的 Bot 稳定工作。</p><div class="steps"><div class="step"><strong>01</strong><span>避免刷屏、恶意触发和反复发送相同内容。</span></div><div class="step"><strong>02</strong><span>请勿向 Bot 发送密码、住址、身份证号等敏感个人信息。</span></div><div class="step"><strong>03</strong><span>模型可能会答错；重要信息请自行核验，不要把 Bot 回复当作唯一依据。</span></div><div class="step"><strong>04</strong><span>遇到故障时可先查看下方公告，或联系所在群的管理员。</span></div></div></article></div></section>
-<section class="announce card" id="news"><div class="announce-head"><h3>公告与动态</h3><div><span class="updated" id="updated">正在连接公告源…</span> · <button class="refresh" id="refresh" type="button">刷新</button></div></div><div id="announcement-list" aria-live="polite"><div class="empty">正在读取 AstrBot 公告同步内容…</div></div></section>
-<section id="about"><div class="section-title"><h2>关于这个项目</h2><p>一份由粉丝制作的小小心意</p></div><div class="card"><p>天依 Bot 以虚拟歌手洛天依的形象与气质为创作灵感，运行于开源机器人框架 AstrBot，并通过 QQ 平台与大家见面。项目由个人开发者维护，功能、人格设定与服务时间可能随维护情况调整。</p><p style="margin-top:12px">本项目为粉丝自制，与洛天依官方、Vsinger 及相关版权方无隶属或合作关系。请尊重创作者、群成员与平台规则。</p></div></section>
-</main>
-<footer><p>天依 Bot · AstrBot powered QQ chatbot</p><p class="fine">公告由 AstrBot 维护端同步至此页面的 announcements.json；页面本身为 GitHub Pages 静态站点。</p></footer>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">天依 <i>Bot</i></a>
+    <nav aria-label="页面导航">
+      <a href="#news">公告</a>
+      <a href="#features">功能</a>
+      <a href="#guide">使用说明</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <svg class="staff" viewBox="0 0 880 420" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="#66CCFF" stroke-width="1" opacity="0.35">
+          <line x1="0" y1="250" x2="880" y2="250"/><line x1="0" y1="266" x2="880" y2="266"/>
+          <line x1="0" y1="282" x2="880" y2="282"/><line x1="0" y1="298" x2="880" y2="298"/>
+          <line x1="0" y1="314" x2="880" y2="314"/>
+        </g>
+        <g fill="#66CCFF" opacity="0.55">
+          <ellipse cx="640" cy="298" rx="9" ry="6.5" transform="rotate(-18 640 298)"/>
+          <ellipse cx="716" cy="282" rx="9" ry="6.5" transform="rotate(-18 716 282)"/>
+          <ellipse cx="792" cy="266" rx="9" ry="6.5" transform="rotate(-18 792 266)"/>
+        </g>
+        <g stroke="#66CCFF" stroke-width="2" opacity="0.55">
+          <line x1="648" y1="296" x2="648" y2="258"/><line x1="724" y1="280" x2="724" y2="242"/>
+          <line x1="800" y1="264" x2="800" y2="226"/>
+        </g>
+      </svg>
+      <p class="kicker">QQ BOT · 介绍与公告</p>
+      <h1>华风夏韵<br>洛水<span class="hl">天依</span></h1>
+      <p class="lead">一个陪你聊天的 QQ 机器人，以虚拟歌手洛天依的形象与气质为灵感。她记得聊过的事，会唱歌，也愿意听你把今天过得怎么样慢慢说完。</p>
+      <div class="meta">
+        <span class="badge">运行中</span>
+        <span>个人开发者维护</span>
+        <span>公告与 Bot 同步</span>
+      </div>
+    </div>
+
+    <section id="news">
+      <div class="sec-head"><h2>最新公告</h2><p>维护与恢复消息都会先写在这里</p></div>
+      <ul class="timeline" id="announcement-list" aria-live="polite">
+        <li class="empty">正在读取公告…</li>
+      </ul>
+    </section>
+
+    <section id="features">
+      <div class="sec-head"><h2>她能做什么</h2><p>功能以 Bot 当前开放的为准</p></div>
+      <ol class="features">
+        <li><span class="no">01</span><div>
+          <h3>日常聊天</h3>
+          <p>群里 @她、私聊直接发，她都会认真回。不是客服式的一问一答，更像一个记得你、接得住话的朋友。</p>
+        </div></li>
+        <li><span class="no">02</span><div>
+          <h3>长期记忆</h3>
+          <p>聊过的事、你的偏好、约好的事情，她会记下来，下次接着聊。记错了直接纠正她，她会改。</p>
+        </div></li>
+        <li><span class="no">03</span><div>
+          <h3>唱歌与语音</h3>
+          <p>可以点歌、查歌词，也能让她用语音回你。想听哪首，直接告诉她歌名。</p>
+        </div></li>
+        <li><span class="no">04</span><div>
+          <h3>看图与画图</h3>
+          <p>发图片给她，她能看懂内容接着聊；也可以让她按你的描述生成图片。</p>
+        </div></li>
+      </ol>
+    </section>
+
+    <section id="guide">
+      <div class="sec-head"><h2>使用说明</h2><p>自然地说话就好</p></div>
+      <div class="guide">
+        <div><h3>怎么叫她</h3><p>群聊里 @她 或用唤醒词，私聊直接发消息。不用加命令前缀，正常说话即可。</p></div>
+        <div><h3>回复有点慢</h3><p>她想事情需要时间，一次回复几十秒是正常的。发完等一等，不要连发催促。</p></div>
+        <div><h3>查状态</h3><p>怀疑她掉线时，在群里发 <code>!status</code> 看状态；先翻本页公告有没有维护通知。</p></div>
+        <div><h3>提建议与举报</h3><p>私聊她发 <code>!feedback 你的内容</code>，建议、故障、违规使用举报都走这里，附上证据更好处理。</p></div>
+        <div><h3>不要发这些</h3><p>密码、住址、身份证号等敏感信息不要发给 Bot；也不要让她发广告、刷屏或违规内容。</p></div>
+        <div><h3>她可能答错</h3><p>重要信息请自行核验。发现她说错了，直接指出，她会更新记忆而不是嘴硬。</p></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head"><h2>常见问题</h2></div>
+      <details><summary>她一直不回消息，是坏了吗？</summary>
+        <p>先看本页公告有没有维护或掉线通知，再在群里发 <code>!status</code>。账号或网络出问题时一般几小时内恢复，恢复后公告里会说明。</p></details>
+      <details><summary>为什么有时回复要等很久？</summary>
+        <p>她回复前要查记忆、想措辞，群里人多时还要排队。几十秒属于正常范围，超过几分钟没动静再按上面的方法查状态。</p></details>
+      <details><summary>她记错了我的事怎么办？</summary>
+        <p>直接告诉她哪里错了、正确的是什么。她会把记忆改过来，下次就不会再错。</p></details>
+      <details><summary>这是洛天依官方的机器人吗？</summary>
+        <p>不是。这是粉丝自制的项目，以洛天依的形象与气质为创作灵感，与洛天依官方及 Vsinger 无关。</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p>天依 Bot · 粉丝自制，与洛天依官方及 Vsinger 无隶属或合作关系。</p>
+    <p>公告由 Bot 维护端自动同步 · 页面托管于 GitHub Pages</p>
+  </footer>
 </div>
 <script>
 (() => {
-  const list=document.getElementById('announcement-list'), updated=document.getElementById('updated'), refresh=document.getElementById('refresh');
-  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fmt=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?esc(v):new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'long',day:'numeric'}).format(d)};
-  async function load(){
-    refresh.disabled=true; updated.textContent='正在更新…';
-    try{
-      const r=await fetch('./announcements.json?ts='+Date.now(),{cache:'no-store'}); if(!r.ok)throw Error('fetch');
-      const data=await r.json(); if(!Array.isArray(data))throw Error('data');
-      const sorted=data.filter(x=>x&&x.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-      list.innerHTML=sorted.length?sorted.map(x=>`<article class="notice"><time>${fmt(x.date)}</time><h4>${esc(x.title||'未命名公告')}</h4><p>${esc(x.body||'')}</p></article>`).join(''):'<div class="empty">暂时没有公告，之后再来看看吧。</div>';
-      updated.textContent='刚刚同步';
-    }catch(e){list.innerHTML='<div class="empty">公告暂时没有加载出来，请稍后重试。</div>';updated.textContent='同步失败'}finally{refresh.disabled=false}
-  }
-  refresh.addEventListener('click',load);load();
+  const list = document.getElementById('announcement-list');
+  const esc = v => String(v ?? '').replace(/[&<>"']/g,
+    c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = v => {
+    const d = new Date(v + 'T00:00:00');
+    return Number.isNaN(d.getTime()) ? esc(v)
+      : new Intl.DateTimeFormat('zh-CN', {year:'numeric', month:'long', day:'numeric'}).format(d);
+  };
+  fetch('./announcements.json?ts=' + Date.now(), {cache:'no-store'})
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      const items = (Array.isArray(data) ? data : [])
+        .filter(x => x && x.date)
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      list.innerHTML = items.length
+        ? items.map(x => `<li><time>${fmt(x.date)}</time><h3>${esc(x.title || '公告')}</h3><p>${esc(x.body || '')}</p></li>`).join('')
+        : '<li class="empty">暂时没有公告，一切正常。</li>';
+    })
+    .catch(() => { list.innerHTML = '<li class="empty">公告暂时没有加载出来，刷新一下试试。</li>'; });
 })();
 </script>
 </body>
