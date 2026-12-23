@@ -1,7 +1,7 @@
 ---
 layout: home
 ---
-# 你们好，我是CHI\_3。:D
+# 你们好，我是CHI\_3！:D
 
 ## 自我介绍
 
@@ -11,4 +11,4 @@ layout: home
 
 QQ：2120503073
 
-邮箱：chi3ccb@gmail.com、chi3ccb@163.com~~网易邮箱几乎不看，建议往前面那个发，或者发QQ邮箱~~
+邮箱：[chi3ccb@gmail.com](mailto:chi3ccb@gmail.com)、[chi3ccb@163.com](mailto:chi3ccb@163.com)~~网易邮箱几乎不看，建议往前面那个发，或者发QQ邮箱~~
