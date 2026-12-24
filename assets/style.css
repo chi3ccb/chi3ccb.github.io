@@ -115,3 +115,7 @@ footer{margin-top:40px;padding-top:0;
 .ann-body h3,.ann-body h4,.ann-body h5,.ann-body h6{margin:18px 0 8px;line-height:1.45}
 .ann-body blockquote{margin:14px 0;padding:2px 0 2px 16px;border-left:3px solid var(--accent);color:var(--muted)}
 .ann-body hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+
+/* 评论区（giscus） */
+.comments{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.comments .giscus,.comments .giscus-frame{width:100%}
