@@ -119,3 +119,14 @@ footer{margin-top:40px;padding-top:0;
 /* 评论区（giscus） */
 .comments{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
 .comments .giscus,.comments .giscus-frame{width:100%}
+
+/* 公告评论区：默认折叠 */
+.ann-comments{margin-top:14px}
+.ann-comments summary{cursor:pointer;color:var(--muted);font-size:13.5px;list-style:none;
+  display:inline-flex;align-items:center;gap:6px}
+.ann-comments summary::-webkit-details-marker{display:none}
+.ann-comments summary::before{content:"▸";color:var(--accent);font-size:12px}
+.ann-comments[open] summary::before{content:"▾"}
+.ann-comments summary:hover{color:var(--accent)}
+.ann-comments .giscus-slot{margin-top:14px}
+.ann-comments .giscus,.ann-comments .giscus-frame{width:100%}
