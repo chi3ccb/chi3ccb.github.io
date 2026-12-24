@@ -93,22 +93,55 @@ title: BOT公告栏
   };
   // 每条公告一个独立评论区（giscus specific 映射，term 用公告稳定 id），默认折叠、首次展开才加载
   const annComments = x => `<details class="ann-comments" data-term="bot-announcement-${esc(x.id || ((x.date || '') + '-' + (x.title || '')))}"><summary>评论</summary><div class="giscus-slot"></div></details>`;
+  // giscus 官方 client.js 一页只认一个评论框（会复用已存在的 .giscus 容器），
+  // 多条公告各挂一个必须自己拼 widget iframe，并接管 session 与高度自适应
+  const giscusSession = () => {
+    const sp = new URLSearchParams(location.search);
+    const s = sp.get('giscus');
+    if (s) {
+      try { localStorage.setItem('giscus-session', s); } catch (e) {}
+      sp.delete('giscus');
+      const q = sp.toString();
+      history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+      return s;
+    }
+    try { return localStorage.getItem('giscus-session') || ''; } catch (e) { return ''; }
+  };
+  const session = giscusSession();
   const loadGiscus = d => {
     if (d.dataset.loaded) return;
     d.dataset.loaded = '1';
-    const s = document.createElement('script');
-    s.src = 'https://giscus.app/client.js';
-    Object.assign(s.dataset, {
+    try { sessionStorage.setItem('ann-comment-open', d.dataset.term); } catch (e) {}
+    const dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    const params = new URLSearchParams({
+      origin: location.origin + location.pathname,
+      session,
       repo: 'chi3ccb/chi3ccb.github.io', repoId: 'R_kgDOWe7oBw',
       category: 'Announcements', categoryId: 'DIC_kwDOWe7oB84DOPFZ',
-      mapping: 'specific', term: d.dataset.term, strict: '1',
+      term: d.dataset.term, number: '', strict: '1',
       reactionsEnabled: '1', emitMetadata: '0', inputPosition: 'top',
-      theme: 'preferred_color_scheme', lang: 'zh-CN', loading: 'lazy'
+      theme: dark ? 'dark' : 'light', darkTheme: 'dark', lang: 'zh-CN'
     });
-    s.crossOrigin = 'anonymous';
-    s.async = true;
-    d.querySelector('.giscus-slot').appendChild(s);
+    const f = document.createElement('iframe');
+    f.className = 'giscus-frame';
+    f.title = 'Comments';
+    f.loading = 'lazy';
+    f.allow = 'clipboard-write';
+    f.style.cssText = 'width:100%;border:0;min-height:220px;color-scheme:normal';
+    f.src = 'https://giscus.app/zh-CN/widget?' + params.toString();
+    d.querySelector('.giscus-slot').appendChild(f);
   };
+  window.addEventListener('message', e => {
+    if (e.origin !== 'https://giscus.app') return;
+    const data = e.data && e.data.giscus;
+    if (!data) return;
+    if (data.resizeHeight) {
+      document.querySelectorAll('.ann-comments .giscus-frame').forEach(f => {
+        if (f.contentWindow === e.source) f.style.height = data.resizeHeight + 'px';
+      });
+    }
+    if (data.signOut) { try { localStorage.removeItem('giscus-session'); } catch (err) {} }
+  });
   list.addEventListener('toggle', e => {
     const d = e.target;
     if (d.classList && d.classList.contains('ann-comments') && d.open) loadGiscus(d);
@@ -122,6 +155,13 @@ title: BOT公告栏
       list.innerHTML = items.length
         ? items.map(x => `<article class="ann"><time>${fmt(x.date)}</time>${x.pinned ? '<span class="pin-label">置顶</span>' : ''}<h2>${esc(x.title || '公告')}</h2><div class="ann-body">${md(x.body || '')}</div>${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : ''}${annComments(x)}</article>`).join('')
         : '<p class="empty">暂无公告</p>';
+      try {
+        const openTerm = sessionStorage.getItem('ann-comment-open');
+        if (session && openTerm) {
+          const d = list.querySelector(`.ann-comments[data-term="${CSS.escape(openTerm)}"]`);
+          if (d) { d.open = true; loadGiscus(d); }
+        }
+      } catch (e) {}
     })
     .catch(() => { list.innerHTML = '<p class="empty">公告加载失败，刷新试试</p>'; });
 })();
