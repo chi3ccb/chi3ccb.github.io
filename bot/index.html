@@ -99,15 +99,26 @@ title: BOT公告栏
     const sp = new URLSearchParams(location.search);
     const s = sp.get('giscus');
     if (s) {
-      try { localStorage.setItem('giscus-session', s); } catch (e) {}
+      // 与官方 client.js 对齐：session 以 JSON 字符串形式存 localStorage，
+      // 否则博客页存下的带引号 session 被这里原样传给 widget 会失效
+      try { localStorage.setItem('giscus-session', JSON.stringify(s)); } catch (e) {}
       sp.delete('giscus');
       const q = sp.toString();
       history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
       return s;
     }
-    try { return localStorage.getItem('giscus-session') || ''; } catch (e) { return ''; }
+    try {
+      const stored = localStorage.getItem('giscus-session');
+      if (!stored) return '';
+      try {
+        const parsed = JSON.parse(stored);
+        return typeof parsed === 'string' ? parsed : '';
+      } catch (e) {
+        return stored; // 兼容旧版手写代码存下的原始 session
+      }
+    } catch (e) { return ''; }
   };
-  const session = giscusSession();
+  let session = giscusSession();
   const loadGiscus = d => {
     if (d.dataset.loaded) return;
     d.dataset.loaded = '1';
@@ -115,17 +126,18 @@ title: BOT公告栏
     const dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
     const params = new URLSearchParams({
       origin: location.origin + location.pathname,
-      session,
       repo: 'chi3ccb/chi3ccb.github.io', repoId: 'R_kgDOWe7oBw',
       category: 'Announcements', categoryId: 'DIC_kwDOWe7oB84DOPFZ',
-      term: d.dataset.term, number: '', strict: '1',
+      term: d.dataset.term, strict: '1',
       reactionsEnabled: '1', emitMetadata: '0', inputPosition: 'top',
       theme: dark ? 'dark' : 'light', darkTheme: 'dark', lang: 'zh-CN'
     });
+    if (session) params.set('session', session);
     const f = document.createElement('iframe');
     f.className = 'giscus-frame';
     f.title = 'Comments';
-    f.loading = 'lazy';
+    // iframe 本就是展开评论时才创建的，不再叠一层 lazy，避免 Edge 延迟判定不加载
+    f.loading = 'eager';
     f.allow = 'clipboard-write';
     f.style.cssText = 'width:100%;border:0;min-height:220px;color-scheme:normal';
     f.src = 'https://giscus.app/zh-CN/widget?' + params.toString();
@@ -135,12 +147,28 @@ title: BOT公告栏
     if (e.origin !== 'https://giscus.app') return;
     const data = e.data && e.data.giscus;
     if (!data) return;
-    if (data.resizeHeight) {
-      document.querySelectorAll('.ann-comments .giscus-frame').forEach(f => {
-        if (f.contentWindow === e.source) f.style.height = data.resizeHeight + 'px';
-      });
+    const frame = [...document.querySelectorAll('.ann-comments .giscus-frame')]
+      .find(f => f.contentWindow === e.source);
+    if (data.resizeHeight && frame) frame.style.height = data.resizeHeight + 'px';
+    if (data.signOut) {
+      session = '';
+      try { localStorage.removeItem('giscus-session'); } catch (err) {}
     }
-    if (data.signOut) { try { localStorage.removeItem('giscus-session'); } catch (err) {} }
+    // session 失效时与官方 client.js 一样：清掉 session 并无 session 重载一次，
+    // 否则 widget 报错后只剩空白（Edge 里存了旧 session 时必现）
+    if (data.error && frame && !frame.dataset.sessionRetried &&
+        /Bad credentials|Invalid state value|State has expired/.test(data.error)) {
+      try {
+        const u = new URL(frame.src);
+        if (u.searchParams.has('session')) {
+          frame.dataset.sessionRetried = '1';
+          session = '';
+          try { localStorage.removeItem('giscus-session'); } catch (err) {}
+          u.searchParams.delete('session');
+          frame.src = u.toString();
+        }
+      } catch (err) {}
+    }
   });
   list.addEventListener('toggle', e => {
     const d = e.target;
