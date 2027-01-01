@@ -7,6 +7,12 @@
     "pinned": true
   },
   {
+    "date": "2027-1-1",
+    "title": "反馈系统更新",
+    "body": "之后用`!feedback`提出的反馈，在问题解决（或确认不能解决）后，可以收到回复。",
+    "pinned": false
+  },
+  {
     "id": "7cd96d222e5a",
     "date": "2026-12-20",
     "title": "如果发现Bot不回复",
